@@ -21,6 +21,15 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Create Flutter project around the uploaded files
+        run: |
+          cp main.dart /tmp/main.dart
+          cp pubspec.yaml /tmp/pubspec.yaml
+          flutter create --project-name upi_calculator --org com.example --platforms=android .
+          cp /tmp/main.dart lib/main.dart
+          cp /tmp/pubspec.yaml pubspec.yaml
+          rm -rf test
+
       - run: flutter pub get
       - run: flutter build apk --release
 
